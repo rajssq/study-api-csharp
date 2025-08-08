@@ -48,6 +48,20 @@ app.MapGet("/hello/{name}", (string name) => $"Hello {name}!")
     .WithName("SayHelloToName")
     .WithOpenApi();
 
+// Endpoint GET com query parameter
+app.MapGet("/users", (string? search) => 
+    {
+        var users = new[] { "aaa", "bbbb", "Pedro", "Ana" };
+    
+        if (string.IsNullOrEmpty(search))
+            return users;
+    
+        return users.Where(u => u.Contains(search, StringComparison.OrdinalIgnoreCase)).ToArray();
+    })
+    .WithName("GetUsers")
+    .WithOpenApi();
+    
+
 app.Run();
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
